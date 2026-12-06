@@ -1,12 +1,10 @@
 $kind: http-request
 order: 4000
-url: 'http://localhost:4000/bookings'
+url: "{{baseUrl}}/bookings"
 method: POST
 headers:
-  - key: X-API-Key
-    value: demo-key
-  - key: Content-Type
-    value: application/json
+  X-API-Key: demo-key
+  Content-Type: application/json
 body:
   type: json
   content: |-

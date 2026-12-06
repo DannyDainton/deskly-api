@@ -1,16 +1,15 @@
 $kind: http-request
 order: 3000
-url: 'http://localhost:4000/bookings'
+url: "{{baseUrl}}/bookings"
 method: GET
 headers:
-  - key: X-API-Key
-    value: demo-key
+  X-API-Key: demo-key
 queryParams:
   - key: date
-    value: ''
-    description: 'Optional. Filter by date (YYYY-MM-DD).'
+    value: ""
     disabled: true
+    description: Optional. Filter by date (YYYY-MM-DD).
   - key: deskId
-    value: ''
-    description: 'Optional. Filter by desk ID.'
+    value: ""
     disabled: true
+    description: Optional. Filter by desk ID.

@@ -1,0 +1,4 @@
+name: Deskly API
+values:
+  - key: baseUrl
+    value: ''
