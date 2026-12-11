@@ -1,0 +1,25 @@
+id: 01a265a2-a5bf-7556-b3c3-6c7a4ee2cd28
+simulation: Deskly Faults
+routing: path
+context: ./deskly-faults.context.yaml
+mocks:
+  - id: 01a26587-38ea-77e0-9780-0f11b3a95d73
+    routeKey: deskly
+    path: postman/mocks/deskly-mock
+    scenarios:
+      - path: postman/mocks/deskly-mock/default.js
+        overrides:
+          conditions:
+            latency:
+              delay_ms: 1500
+            rate_limit:
+              requests_per_minute: 2
+  - id: 0e6606af-f163-44dc-b134-2b221717d9c9
+    routeKey: notify
+    path: postman/mocks/notifications
+    scenarios:
+      - path: postman/mocks/notifications/default.js
+        overrides:
+          conditions:
+            error:
+              status_code: 503
