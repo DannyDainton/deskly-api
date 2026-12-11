@@ -1,1 +1,6 @@
 $kind: collection
+variables:
+  - key: baseUrl
+    value: 'http://localhost:4000'
+  - key: notifyUrl
+    value: 'http://localhost:4010'

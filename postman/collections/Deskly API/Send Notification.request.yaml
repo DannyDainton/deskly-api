@@ -1,0 +1,12 @@
+$kind: http-request
+name: Send Notification
+order: 7000
+url: '{{notifyUrl}}/messages'
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 202", function () {
+          pm.response.to.have.status(202);
+      });
+    language: text/javascript

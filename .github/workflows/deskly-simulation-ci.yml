@@ -1,0 +1,29 @@
+name: Deskly simulation checks
+
+on:
+  push:
+    branches: ["feature/**"]
+  pull_request:
+
+jobs:
+  simulation-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Postman CLI
+        run: npm install -g postman-cli
+
+      - name: Run collection against the simulation
+        run: |
+          postman collection run "./postman/collections/Deskly API" \
+            -i "Health Check" -i "Send Notification" \
+            --simulation ./postman/simulations/deskly-checks/deskly-checks.sim.yaml \
+            --port 3000 \
+            --env-var baseUrl=http://127.0.0.1:3000/deskly \
+            --env-var notifyUrl=http://127.0.0.1:3000/notify
