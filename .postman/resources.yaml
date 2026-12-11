@@ -5,6 +5,8 @@ workspace:
 localResources:
   specs:
     - ../postman/specs/Deskly API/Deskly API.yaml
+    - ../postman/specs/notifications.openapi.yaml
 resourceNameMappings:
   specs:
     - ../postman/specs/Deskly API/Deskly API.yaml: Deskly API
+    - ../postman/specs/notifications.openapi.yaml: notifications.openapi.yaml

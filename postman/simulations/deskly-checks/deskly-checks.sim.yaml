@@ -1,0 +1,17 @@
+id: 01a2659c-4a77-714b-9f73-df627cb08926
+simulation: Deskly Checks
+routing: path
+context: ./deskly-checks.context.yaml
+mocks:
+  - id: 01a26587-38ea-77e0-9780-0f11b3a95d73
+    name: Deskly Mock
+    routeKey: deskly
+    path: postman/mocks/deskly-mock
+    scenarios:
+      - path: postman/mocks/deskly-mock/default.js
+  - id: 0e6606af-f163-44dc-b134-2b221717d9c9
+    name: notifications
+    routeKey: notify
+    path: postman/mocks/notifications
+    scenarios:
+      - path: postman/mocks/notifications/default.js

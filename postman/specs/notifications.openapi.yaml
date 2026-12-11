@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: Notifications
+  version: 1.0.0
+paths:
+  /messages:
+    post:
+      operationId: sendMessage
+      responses:
+        "202":
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+              example:
+                id: msg_1
+                status: queued

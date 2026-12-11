@@ -1,0 +1,19 @@
+version: 1
+id: 0e6606af-f163-44dc-b134-2b221717d9c9
+name: notifications
+slug: notifications
+protocol: http
+port: 4500
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
+generatedFrom:
+  type: spec
+  mode: static
+  path: ../../specs/notifications.openapi.yaml
+  specHash: sha256:c3f94ebf94d01bfa56aaae7db3068dfe10d0dcddc33093fea6ffd37347181e00
+  handlerHash: sha256:dcfd8358256007f48d257fca211c1004856f46c03bb976631493e76ec0842d0f
+  generator:
+    engine: cli-offline
+    version: 1.98.0
