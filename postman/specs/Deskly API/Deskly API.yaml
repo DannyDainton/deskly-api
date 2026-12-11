@@ -1,0 +1,120 @@
+openapi: 3.1.0
+info:
+  title: Deskly API
+  version: 1.0.0
+  description: ''
+servers:
+  - url: '{{baseUrl}}'
+paths:
+  /desks:
+    get:
+      summary: Get Desks
+      parameters:
+        - name: zone
+          in: query
+          description: 'Optional. Filter by zone (north, south, quiet).'
+          schema:
+            type: string
+          example: ''
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+  '/desks/{deskId}':
+    get:
+      summary: Get Desk
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+    parameters:
+      - name: deskId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{deskId}}'
+  /bookings:
+    get:
+      summary: Get Bookings
+      parameters:
+        - name: date
+          in: query
+          description: Optional. Filter by date (YYYY-MM-DD).
+          schema:
+            type: string
+          example: ''
+        - name: deskId
+          in: query
+          description: Optional. Filter by desk ID.
+          schema:
+            type: string
+          example: ''
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+    post:
+      summary: Create Booking
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deskId:
+                  type: string
+                date:
+                  type: string
+                  format: date
+                bookedBy:
+                  type: string
+                  format: email
+            example:
+              deskId: desk-2
+              date: '2026-10-07'
+              bookedBy: danny@example.com
+  '/bookings/{bookingId}':
+    get:
+      summary: Get Booking
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+    parameters:
+      - name: bookingId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{bookingId}}'
+    delete:
+      summary: Delete Booking
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+  /health:
+    get:
+      summary: Health Check
+      responses: {}
